@@ -63,6 +63,12 @@ respeitada logo após o login:
 | **Entrega** (cliente) | _(sem variável, ou `true`)_ | Fluxo Servidor Premium → Alavancagem 2x → painel |
 | **Visualização** (demo) | `UPSELL_ENABLED=false` | Directo ao painel normal, sem upsells (Desconectado, Ativação por código, Operacional bloqueado até activar, etc.) |
 
+Deploys actuais (Vercel, ambos ligados a este repositório — cada `push`
+para `main` actualiza os dois):
+
+- Entrega: https://aviatorbott.vercel.app (`upsellEnabled: true`)
+- Visualização: https://aviatorbot-visualizacao.vercel.app (`UPSELL_ENABLED=false`)
+
 Na Vercel: criar **dois projectos** a partir do mesmo repositório GitHub e,
 no projecto de visualização, adicionar a variável `UPSELL_ENABLED=false`
 (Settings → Environment Variables → Production) e fazer redeploy. Como a
