@@ -38,10 +38,9 @@ normal já está cheio/lotado), antes de entrar no painel:
    - Entidade `10116` · Referência `959 351 530` (botões **Copiar**)
    - Anexar comprovativo (foto/PDF até 10 MB) → só então o botão
      **“Já paguei, prosseguir”** fica activo.
-2. **Alavancagem 2x** — tabela de bancas em Kz a partir do equivalente a
-   R$100 (1 BRL ≈ 165,36 Kz, 31/12/2026): R$100/200/300/500/1.000/2.000 →
-   pagas 16.500/33.100/49.600/82.700/165.400/330.700 Kz e a banca no bot
-   fica o dobro. Ao seleccionar uma linha aparece por baixo o pagamento a
+2. **Alavancagem 2x** — tabela de bancas só em Kz: pagas
+   16.500/33.100/49.600/82.700/165.400/330.700 Kz e a banca no bot fica o
+   dobro. Ao seleccionar uma linha aparece por baixo o pagamento a
    fazer (mesma entidade/referência) + anexo de comprovativo →
    **“Já paguei, prosseguir”** entra no painel.
    - `POST /api/premium/proof` regista os comprovativos e marca

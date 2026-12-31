@@ -4,8 +4,8 @@
  * Fluxo pós-login (qualquer nome/conta que a pessoa meteu):
  *  1) Activação do Servidor Premium 2 — 4.000 Kz, Entidade 10116,
  *     Referência 959 351 530, com comprovativo anexado.
- *  2) Alavancagem 2x — tabela de bancas em Kz (a partir do equivalente
- *     a R$100), pagamento por baixo ao seleccionar + comprovativo.
+ *  2) Alavancagem 2x — tabela de bancas em Kz, pagamento por baixo ao
+ *     seleccionar + comprovativo.
  * Só depois dos dois passos é que a pessoa entra no painel.
  */
 
@@ -27,13 +27,13 @@ const ENTIDADE = "10116";
 const REFERENCIA = "959 351 530";
 const PREMIUM2_KZ = 4000;
 
-// 1 BRL ≈ 165,36 Kz (31/12/2026). A tabela parte de R$100.
-const BRL_RATE = 165.36;
-const BRL_BASES = [100, 200, 300, 500, 1000, 2000];
-export const LEVERAGE_ROWS = BRL_BASES.map((brl) => {
-  const entradaKz = Math.round((brl * BRL_RATE) / 100) * 100;
-  return { brl, entradaKz, alavancadaKz: entradaKz * 2 };
-});
+// Bancas em kwanzas: tu pagas o valor da esquerda e o bot trabalha
+// com o dobro (alavancagem 2x).
+const LEVERAGE_BASES_KZ = [16500, 33100, 49600, 82700, 165400, 330700];
+export const LEVERAGE_ROWS = LEVERAGE_BASES_KZ.map((entradaKz) => ({
+  entradaKz,
+  alavancadaKz: entradaKz * 2,
+}));
 
 const fmt = (n: number) => n.toLocaleString("pt-AO");
 
@@ -457,9 +457,8 @@ export default function PremiumGate({
                 <strong className="text-slate-200">O que é a alavancagem 2x?</strong>{" "}
                 É simples: o bot trabalha com o dobro da banca que tu
                 escolheres. Se meteres 16.500 Kz, o bot opera como se tivesse
-                33.000 Kz de banca nas entradas. Os valores da tabela partem
-                do equivalente a R$100 (1 real ≈ 165,36 Kz) e vão dobrando
-                quando tu sobes de linha.
+                33.000 Kz de banca nas entradas. Na tabela, tu pagas o valor
+                da esquerda em kwanzas e a banca no bot fica com o dobro.
               </p>
             </div>
 
@@ -474,11 +473,10 @@ export default function PremiumGate({
                 </p>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[520px]">
+                <table className="w-full text-sm min-w-[420px]">
                   <thead>
                     <tr className="border-b border-white/10 text-left text-xs text-slate-400">
-                      <th className="px-4 sm:px-6 py-3 font-medium">Banca (referência)</th>
-                      <th className="px-4 py-3 font-medium">Tu pagas</th>
+                      <th className="px-4 sm:px-6 py-3 font-medium">Banca que tu pagas</th>
                       <th className="px-4 sm:px-6 py-3 font-medium">
                         Banca com alavancagem 2x
                       </th>
@@ -489,7 +487,7 @@ export default function PremiumGate({
                       const active = selected === idx;
                       return (
                         <tr
-                          key={row.brl}
+                          key={row.entradaKz}
                           onClick={() => {
                             setSelected(idx);
                             setError("");
@@ -515,18 +513,10 @@ export default function PremiumGate({
                               >
                                 {active && <Check className="w-3 h-3 text-white" />}
                               </span>
-                              R$ {fmt(row.brl)}
+                              <span className="font-mono tabular-nums">
+                                {fmt(row.entradaKz)} Kz
+                              </span>
                             </span>
-                            <span className="block text-[11px] text-slate-500 ml-6 mt-0.5">
-                              ≈ {fmt(row.entradaKz)} Kz sem alavancagem
-                            </span>
-                          </td>
-                          <td
-                            className={`px-4 py-3.5 font-mono tabular-nums font-bold ${
-                              active ? "text-rose-300" : "text-white"
-                            }`}
-                          >
-                            {fmt(row.entradaKz)} Kz
                           </td>
                           <td className="px-4 sm:px-6 py-3.5 font-mono tabular-nums text-emerald-400 font-semibold">
                             {fmt(row.alavancadaKz)} Kz
@@ -592,7 +582,7 @@ export default function PremiumGate({
               <ol className="space-y-2.5 text-sm text-slate-300 leading-relaxed list-none">
                 <li>
                   <strong className="text-white">1.</strong> Escolhes a banca
-                  na tabela. O valor que pagas é o da coluna “Tu pagas”, em
+                  na tabela. O valor que pagas é o da coluna da esquerda, em
                   kwanzas.
                 </li>
                 <li>
@@ -613,9 +603,7 @@ export default function PremiumGate({
                 alavancagem 2x aumenta os ganhos e também as perdas. Não é
                 promessa de lucro — se a vela bater no chão antes do cashout,
                 perdes a entrada, isso faz parte do jogo. Mete só o dinheiro
-                que podes perder. Os valores em kwanzas usam a referência de
-                1 real ≈ 165,36 Kz; o que vale é o valor em Kz que está na
-                tabela.
+                que podes perder.
               </div>
             </section>
           </>
