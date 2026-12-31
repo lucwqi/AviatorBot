@@ -26,6 +26,16 @@ export interface User {
   blocked: boolean;
   createdAt: string;
   lastLoginAt: string;
+  premiumAccess?: boolean;
+}
+
+export interface PremiumProof {
+  userId: string;
+  stage: "servidor-premium-2" | "alavancagem-2x";
+  amountKz: number;
+  fileName: string;
+  fileSize: number;
+  at: string;
 }
 
 const SECRET = process.env.AUTH_SECRET || "aviatorbot-angola-secret";
@@ -64,6 +74,7 @@ function demoUsers(now: Date): User[] {
     blocked,
     createdAt: iso(days),
     lastLoginAt: iso(Math.max(0, days - 1)),
+    premiumAccess: true,
   });
   return [
     base(1, "Mateus Quissanga", "ID 849201", "premier-bet", "active", "quarterly", false, 12),
@@ -80,6 +91,7 @@ function demoUsers(now: Date): User[] {
 interface Store {
   users: Map<string, User>;
   signals: Signal[];
+  premiumProofs: PremiumProof[];
 }
 
 const globalForStore = globalThis as unknown as { __aviatorStore?: Store };
@@ -90,6 +102,7 @@ export function getStore(): Store {
     globalForStore.__aviatorStore = {
       users: new Map(demoUsers(now).map((u) => [u.id, u])),
       signals: SEED_SIGNALS.map((s) => ({ ...s, entryTips: [...s.entryTips] })),
+      premiumProofs: [],
     };
   }
   return globalForStore.__aviatorStore;

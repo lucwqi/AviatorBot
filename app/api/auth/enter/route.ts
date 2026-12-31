@@ -33,6 +33,7 @@ export async function POST(req: Request) {
       blocked: false,
       createdAt: now,
       lastLoginAt: now,
+      premiumAccess: false,
     };
     store.users.set(user.id, user);
   } else {

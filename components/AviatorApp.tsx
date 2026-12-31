@@ -37,6 +37,7 @@ import {
   Users as O,
   X as k,
 } from 'lucide-react';
+import PremiumGate from './PremiumGate';
 
 const BOOKMAKER_LOGOS = {
   "premier-bet": {
@@ -4400,7 +4401,17 @@ export default function AviatorApp() {
     i
       ? u
         ? (0,A.jsx)(AdminPanel, { adminToken: u, onLogout: () => d(null) })
-        : o && c
+        : o && c && !c.premiumAccess
+          ? (0,A.jsx)(PremiumGate, {
+              token: o,
+              user: c,
+              bookmakers: e,
+              onComplete: (e) => l(e),
+              onLogout: () => {
+                (s(null), l(null));
+              },
+            })
+          : o && c
           ? (0,A.jsx)(MainPanel, {
               token: o,
               user: c,

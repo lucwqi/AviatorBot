@@ -28,6 +28,29 @@ Os artefactos originais do spider (bundle JS/CSS, HTML, respostas JSON da API
 e scripts) ficaram em `spider-original/` só como referência — nada disso é
 importado pela app.
 
+## Fluxo novo pós-login: Servidor Premium 2 + Alavancagem 2x
+
+Depois de a pessoa entrar com qualquer nome/conta na landing, aparece
+automaticamente o fluxo de activação do **Servidor Premium 2** (o servidor
+normal já está cheio/lotado), antes de entrar no painel:
+
+1. **Activação do Servidor Premium 2 — 4.000 Kz**
+   - Entidade `10116` · Referência `959 351 530` (botões **Copiar**)
+   - Anexar comprovativo (foto/PDF até 10 MB) → só então o botão
+     **“Já paguei, prosseguir”** fica activo.
+2. **Alavancagem 2x** — tabela de bancas em Kz a partir do equivalente a
+   R$100 (1 BRL ≈ 165,36 Kz, 31/12/2026): R$100/200/300/500/1.000/2.000 →
+   pagas 16.500/33.100/49.600/82.700/165.400/330.700 Kz e a banca no bot
+   fica o dobro. Ao seleccionar uma linha aparece por baixo o pagamento a
+   fazer (mesma entidade/referência) + anexo de comprovativo →
+   **“Já paguei, prosseguir”** entra no painel.
+   - `POST /api/premium/proof` regista os comprovativos e marca
+     `user.premiumAccess = true` ao fim do passo 2 (quem já pagou não
+     volta a ver o fluxo).
+
+Componente: `components/PremiumGate.tsx` (copy em português de Angola,
+linguagem do dia a dia, sem promessas de lucro).
+
 ## Vistas (idênticas ao original)
 
 1. **Landing** — título, grelha das 10 casas (8 logos + betway/mobibet SVG),
