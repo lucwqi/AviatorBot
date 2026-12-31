@@ -66,8 +66,6 @@ linguagem do dia a dia, sem promessas de lucro).
    sinal, registo de vela obtida (settle), notificações.
 5. **Ativação** — planos 1 Mês (4 500 Kz) / 3 Meses (7 500 Kz) / Vitalício
    (18 000 Kz) e código de acesso.
-6. **Admin** (`Acesso Admin` / “Painel Admin”) — métricas, pesquisa/filtros de
-   utilizadores, conectar/desconectar/bloquear/desbloquear.
 
 ## API (mesmos endpoints/formatos do original)
 
@@ -78,8 +76,7 @@ capturados das respostas reais (`lib/data.ts`):
 `POST /api/user/bookmaker` · `POST /api/subscription/activate` ·
 `GET /api/signals/daily` · `POST /api/signals/[id]/settle` ·
 `POST /api/ai/predict` · `GET /api/community/hourly-feed` ·
-`POST /api/admin/login` · `GET /api/admin/overview` ·
-`POST /api/admin/users/[id]/manage`
+`POST /api/premium/proof`
 
 O token segue o formato original `base64url({sub,role,exp}).assinatura`
 (exp. em ms, +30 dias). A store é **em memória**: reiniciar o servidor
@@ -87,7 +84,6 @@ repõe os dados-semente (7 sinais do dia, feed da hora e utilizadores demo).
 
 ### Credenciais desta cópia
 
-- **Admin:** passcode `admin123` (mudar com `ADMIN_PASSCODE`, segredo com `AUTH_SECRET`).
 - **Códigos de activação** (por plano; mudar com `CODE_MONTHLY`, `CODE_QUARTERLY`, `CODE_LIFETIME`):
   - 1 Mês: `AVIATOR-MES-4500`
   - 3 Meses: `AVIATOR-3MESES-7500`

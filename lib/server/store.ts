@@ -10,7 +10,7 @@ import {
 /**
  * Backend em memória que replica a API pública do site original
  * (/api/config, /api/auth/*, /api/signals/*, /api/ai/predict,
- *  /api/subscription/activate, /api/community/hourly-feed, /api/admin/*).
+ *  /api/subscription/activate, /api/community/hourly-feed).
  * Os dados-semente (casas, planos, sinais do dia) foram capturados via
  * spider das respostas reais — ver lib/data.ts.
  */
@@ -47,8 +47,6 @@ export const ACTIVATION_CODES: Record<string, string[]> = {
   quarterly: [(process.env.CODE_QUARTERLY || "AVIATOR-3MESES-7500").toUpperCase()],
   lifetime: [(process.env.CODE_LIFETIME || "AVIATOR-VITALICIO-18000").toUpperCase()],
 };
-
-export const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || "admin123";
 
 function demoUsers(now: Date): User[] {
   const iso = (daysAgo: number) =>
@@ -110,7 +108,7 @@ export function getStore(): Store {
 
 // ---------------------------------------------------------------- tokens
 // Formato idêntico ao original: base64url({sub,role,exp(ms)}).assinatura
-export function signToken(sub: string, role: "user" | "admin"): string {
+export function signToken(sub: string, role: "user"): string {
   const payload = Buffer.from(
     JSON.stringify({ sub, role, exp: Date.now() + 30 * 86400000 }),
   ).toString("base64url");
@@ -141,13 +139,6 @@ export function userFromAuthHeader(req: Request): User | null {
   const claims = verifyToken(token);
   if (!claims || claims.role !== "user") return null;
   return getStore().users.get(claims.sub) || null;
-}
-
-export function isAdmin(req: Request): boolean {
-  const header = req.headers.get("authorization") || "";
-  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
-  const claims = verifyToken(token);
-  return !!claims && claims.role === "admin";
 }
 
 // ---------------------------------------------------------------- helpers
