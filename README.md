@@ -40,8 +40,10 @@ normal já está cheio/lotado), antes de entrar no painel:
      **“Já paguei, prosseguir”** fica activo.
 2. **Alavancagem 2x** — tabela de bancas só em Kz: pagas
    16.500/33.100/49.600/82.700/165.400/330.700 Kz e a banca no bot fica o
-   dobro. Ao seleccionar uma linha aparece por baixo o pagamento a
-   fazer (mesma entidade/referência) + anexo de comprovativo →
+   dobro. Também há **valor personalizado** (campo livre em Kz, mínimo
+   1.000 Kz, banca 2x calculada). Ao seleccionar uma linha ou meter o valor
+   aparece por baixo o pagamento a fazer (mesma entidade/referência) +
+   anexo de comprovativo →
    **“Já paguei, prosseguir”** entra no painel.
    - `POST /api/premium/proof` regista os comprovativos e marca
      `user.premiumAccess = true` ao fim do passo 2 (quem já pagou não

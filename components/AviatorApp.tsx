@@ -4407,9 +4407,6 @@ export default function AviatorApp() {
               user: c,
               bookmakers: e,
               onComplete: (e) => l(e),
-              onLogout: () => {
-                (s(null), l(null));
-              },
             })
           : o && c
           ? (0,A.jsx)(MainPanel, {
