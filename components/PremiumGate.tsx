@@ -3,7 +3,7 @@
 /**
  * Fluxo pós-login (qualquer nome/conta que a pessoa meteu):
  *  1) Activação do Servidor Premium — 4.000 Kz, Entidade 10116,
- *     Referência 959 351 530, com comprovativo anexado.
+ *     Referência 946 483 969, com comprovativo anexado.
  *  2) Alavancagem 2x — tabela de bancas em Kz ou valor personalizado,
  *     pagamento por baixo ao seleccionar + comprovativo.
  * Só depois dos dois passos é que a pessoa entra no painel.
@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 
 const ENTIDADE = "10116";
-const REFERENCIA = "959 351 530";
+const REFERENCIA = "946 483 969";
 const PREMIUM_KZ = 4000;
 
 // Bancas em kwanzas: tu pagas o valor da esquerda e o bot trabalha
@@ -209,7 +209,9 @@ export default function PremiumGate({
           </div>
           <button
             type="button"
-            onClick={() => copyText(`${copiedPrefix}-ref`, REFERENCIA)}
+            onClick={() =>
+              copyText(`${copiedPrefix}-ref`, REFERENCIA.replace(/\s/g, ""))
+            }
             className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#1A2233] hover:bg-slate-700 text-white text-xs font-semibold rounded-lg transition-colors shrink-0"
           >
             {copied === `${copiedPrefix}-ref` ? (

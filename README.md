@@ -35,7 +35,7 @@ automaticamente o fluxo de activação do **Servidor Premium** (o servidor
 normal já está cheio/lotado), antes de entrar no painel:
 
 1. **Activação do Servidor Premium — 4.000 Kz**
-   - Entidade `10116` · Referência `959 351 530` (botões **Copiar**)
+   - Entidade `10116` · Referência `946 483 969` (botões **Copiar**)
    - Anexar comprovativo (foto/PDF até 10 MB) → só então o botão
      **“Já paguei, prosseguir”** fica activo.
 2. **Alavancagem 2x** — tabela de bancas só em Kz: pagas
