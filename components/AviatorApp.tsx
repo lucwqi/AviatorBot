@@ -3817,19 +3817,22 @@ export default function AviatorApp() {
     [i, a] = (0, T.useState)(!1),
     [o, s] = (0, T.useState)(null),
     [c, l] = (0, T.useState)(null),
-    [u, d] = (0, T.useState)(null);
+    [u, d] = (0, T.useState)(null),
+    [upsellOn, setUpsellOn] = (0, T.useState)(!0);
   return (
     (0, T.useEffect)(() => {
       fetch(`/api/config`)
         .then((e) => e.json())
         .then((e) => {
           (Array.isArray(e.bookmakers) && t(e.bookmakers),
-            Array.isArray(e.plans) && r(e.plans));
+            Array.isArray(e.plans) && r(e.plans),
+            typeof e.upsellEnabled === `boolean` &&
+              setUpsellOn(e.upsellEnabled));
         })
         .finally(() => a(!0));
     }, []),
     i
-      ? o && c && !c.premiumAccess
+      ? upsellOn && o && c && !c.premiumAccess
           ? (0,A.jsx)(PremiumGate, {
               token: o,
               user: c,

@@ -52,6 +52,30 @@ normal já está cheio/lotado), antes de entrar no painel:
 Componente: `components/PremiumGate.tsx` (copy em português de Angola,
 linguagem do dia a dia, sem promessas de lucro).
 
+## Dois deploys: entrega (com upsell) vs. visualização (sem upsell)
+
+O mesmo código serve os dois ambientes através da flag de runtime
+`UPSELL_ENABLED`, exposta por `GET /api/config` (`upsellEnabled`) e
+respeitada logo após o login:
+
+| Deploy | Variável de ambiente | Depois de entrar |
+|---|---|---|
+| **Entrega** (cliente) | _(sem variável, ou `true`)_ | Fluxo Servidor Premium → Alavancagem 2x → painel |
+| **Visualização** (demo) | `UPSELL_ENABLED=false` | Directo ao painel normal, sem upsells (Desconectado, Ativação por código, Operacional bloqueado até activar, etc.) |
+
+Na Vercel: criar **dois projectos** a partir do mesmo repositório GitHub e,
+no projecto de visualização, adicionar a variável `UPSELL_ENABLED=false`
+(Settings → Environment Variables → Production) e fazer redeploy. Como a
+flag é lida em runtime via `/api/config`, não é preciso forks nem builds
+diferentes — só muda a variável por projecto.
+
+Localmente:
+
+```bash
+UPSELL_ENABLED=false npm run dev   # visualização, sem upsells
+npm run dev                        # entrega, com upsells (omissão)
+```
+
 ## Vistas (idênticas ao original)
 
 1. **Landing** — título, grelha das 10 casas (8 logos + betway/mobibet SVG),
