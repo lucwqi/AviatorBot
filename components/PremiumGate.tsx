@@ -442,10 +442,10 @@ export default function PremiumGate({
               </p>
               <p className="text-sm text-slate-400 leading-relaxed">
                 <strong className="text-slate-200">O que é a alavancagem 2x?</strong>{" "}
-                É simples: o bot trabalha com o dobro da banca que tu
-                escolheres. Se meteres 16.500 Kz, o bot opera como se tivesse
+                É simples: tu metes o valor que vais pagar e o bot faz o
+                dobro desse valor. Se pagas 16.500 Kz, o bot alavanca para
                 33.000 Kz de banca nas entradas. Na tabela, tu pagas o valor
-                da esquerda em kwanzas e a banca no bot fica com o dobro.
+                da esquerda em kwanzas e o bot alavanca para o dobro.
               </p>
             </div>
 
@@ -569,11 +569,11 @@ export default function PremiumGate({
                   <strong className="text-white font-mono tabular-nums">
                     {fmt(customKz)} Kz
                   </strong>{" "}
-                  e a banca com alavancagem 2x fica em{" "}
+                  e o bot alavanca para{" "}
                   <strong className="text-emerald-300 font-mono tabular-nums">
                     {fmt(customKz * 2)} Kz
-                  </strong>
-                  .
+                  </strong>{" "}
+                  de banca (alavancagem 2x).
                 </p>
               )}
             </section>
@@ -591,12 +591,13 @@ export default function PremiumGate({
                   </h2>
                   <p className="text-sm text-slate-300 mt-1.5 leading-relaxed">
                     Pagas <strong className="text-white">{fmt(effectiveAmountKz)} Kz</strong>{" "}
-                    e a tua banca no bot fica em{" "}
+                    e o bot alavanca para{" "}
                     <strong className="text-emerald-300">
                       {fmt(effectiveAmountKz * 2)} Kz
                     </strong>{" "}
-                    (alavancagem 2x). Copia a entidade e a referência, paga no
-                    Multicaixa Express e anexa o comprovativo por baixo.
+                    de banca (alavancagem 2x). Copia a entidade e a referência,
+                    paga no Multicaixa Express e anexa o comprovativo por
+                    baixo.
                   </p>
                 </div>
 
