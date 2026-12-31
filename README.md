@@ -28,13 +28,13 @@ Os artefactos originais do spider (bundle JS/CSS, HTML, respostas JSON da API
 e scripts) ficaram em `spider-original/` só como referência — nada disso é
 importado pela app.
 
-## Fluxo novo pós-login: Servidor Premium 2 + Alavancagem 2x
+## Fluxo novo pós-login: Servidor Premium + Alavancagem 2x
 
 Depois de a pessoa entrar com qualquer nome/conta na landing, aparece
-automaticamente o fluxo de activação do **Servidor Premium 2** (o servidor
+automaticamente o fluxo de activação do **Servidor Premium** (o servidor
 normal já está cheio/lotado), antes de entrar no painel:
 
-1. **Activação do Servidor Premium 2 — 4.000 Kz**
+1. **Activação do Servidor Premium — 4.000 Kz**
    - Entidade `10116` · Referência `959 351 530` (botões **Copiar**)
    - Anexar comprovativo (foto/PDF até 10 MB) → só então o botão
      **“Já paguei, prosseguir”** fica activo.

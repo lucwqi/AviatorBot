@@ -2,7 +2,7 @@
 
 /**
  * Fluxo pós-login (qualquer nome/conta que a pessoa meteu):
- *  1) Activação do Servidor Premium 2 — 4.000 Kz, Entidade 10116,
+ *  1) Activação do Servidor Premium — 4.000 Kz, Entidade 10116,
  *     Referência 959 351 530, com comprovativo anexado.
  *  2) Alavancagem 2x — tabela de bancas em Kz ou valor personalizado,
  *     pagamento por baixo ao seleccionar + comprovativo.
@@ -24,7 +24,7 @@ import {
 
 const ENTIDADE = "10116";
 const REFERENCIA = "959 351 530";
-const PREMIUM2_KZ = 4000;
+const PREMIUM_KZ = 4000;
 
 // Bancas em kwanzas: tu pagas o valor da esquerda e o bot trabalha
 // com o dobro (alavancagem 2x).
@@ -148,7 +148,7 @@ export default function PremiumGate({
     setError("");
     setSending(true);
     try {
-      await sendProof("servidor-premium-2", PREMIUM2_KZ, file1);
+      await sendProof("servidor-premium", PREMIUM_KZ, file1);
       setStep(2);
       window.scrollTo({ top: 0 });
     } catch (e) {
@@ -336,7 +336,7 @@ export default function PremiumGate({
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/35 bg-rose-500/10 text-rose-300 text-xs font-semibold whitespace-nowrap">
             <Server className="w-3.5 h-3.5" />
-            Servidor Premium 2
+            Servidor Premium
           </span>
         </div>
       </header>
@@ -364,12 +364,12 @@ export default function PremiumGate({
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 Boas-vindas{firstName ? `, ${firstName}` : ""}. Mete aqui o
                 nome que tu quiseres, mas antes de entrares no painel tens de
-                activar o <strong className="text-white">Servidor Premium 2</strong>.
+                activar o <strong className="text-white">Servidor Premium</strong>.
               </p>
               <p className="text-sm text-slate-400 leading-relaxed">
                 O servidor onde o bot entrava para toda a gente já encheu —
                 bué de gente ao mesmo tempo, as entradas tavam a demorar e às
-                vezes nem carregavam. O Premium 2 é o servidor novo, mais
+                vezes nem carregavam. O Servidor Premium é o servidor novo, mais
                 leve e só para quem já pagou a activação
                 {house
                   ? `, para jogares descansado na ${house} sem filas`
@@ -382,7 +382,7 @@ export default function PremiumGate({
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="font-display text-lg font-bold text-white">
-                    Activação do Servidor Premium 2
+                    Activação do Servidor Premium
                   </h2>
                   <p className="text-xs text-slate-400 mt-1">
                     Pagamento único. Depois de pagares e anexares o
@@ -395,7 +395,7 @@ export default function PremiumGate({
                 </span>
               </div>
 
-              {payCard(PREMIUM2_KZ, "p2")}
+              {payCard(PREMIUM_KZ, "p2")}
 
               <div className="space-y-2">
                 <h3 className="text-sm font-semibold text-white">
@@ -414,7 +414,7 @@ export default function PremiumGate({
               )}
               <p className="text-[11px] text-slate-500 text-center">
                 Ao prosseguir confirmas que já fizeste o pagamento de{" "}
-                {fmt(PREMIUM2_KZ)} Kz com a entidade {ENTIDADE} e a referência{" "}
+                {fmt(PREMIUM_KZ)} Kz com a entidade {ENTIDADE} e a referência{" "}
                 {REFERENCIA}.
               </p>
             </section>
@@ -436,7 +436,7 @@ export default function PremiumGate({
                 Alavancagem 2x
               </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Boa, já estás dentro do <strong className="text-white">Servidor Premium 2</strong>.
+                Boa, já estás dentro do <strong className="text-white">Servidor Premium</strong>.
                 Agora escolhe a tua banca na tabela ou mete um valor à tua
                 medida.
               </p>
@@ -650,7 +650,7 @@ export default function PremiumGate({
                 <li>
                   <strong className="text-white">3.</strong> Ao clicares em
                   “Já paguei, prosseguir”, a tua banca fica activa no
-                  Servidor Premium 2 com alavancagem 2x e entras já no
+                  Servidor Premium com alavancagem 2x e entras já no
                   painel.
                 </li>
               </ol>

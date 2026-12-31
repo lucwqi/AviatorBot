@@ -31,7 +31,7 @@ export interface User {
 
 export interface PremiumProof {
   userId: string;
-  stage: "servidor-premium-2" | "alavancagem-2x";
+  stage: "servidor-premium" | "alavancagem-2x";
   amountKz: number;
   fileName: string;
   fileSize: number;
