@@ -1,0 +1,142 @@
+{
+  "bookmakers": [
+    {
+      "id": "premier-bet",
+      "name": "Premier Bet Angola",
+      "shortName": "Premier Bet",
+      "domain": "premierbet.co.ao",
+      "rtp": "97.0%",
+      "volatility": "Moderada",
+      "activeWindow": "Alta estabilidade 2.0x+",
+      "accentHex": "#00843D"
+    },
+    {
+      "id": "elephant-bet",
+      "name": "Elephant Bet Angola",
+      "shortName": "Elephant Bet",
+      "domain": "elephantbet.co.ao",
+      "rtp": "97.2%",
+      "volatility": "Moderada",
+      "activeWindow": "Ciclo de velas médias",
+      "accentHex": "#FF007A"
+    },
+    {
+      "id": "bantu-bet",
+      "name": "Bantu Bet Angola",
+      "shortName": "Bantu Bet",
+      "domain": "bantubet.co.ao",
+      "rtp": "96.8%",
+      "volatility": "Alta",
+      "activeWindow": "Picos rosas frequentes",
+      "accentHex": "#FF5A1F"
+    },
+    {
+      "id": "888bets",
+      "name": "888bet Angola",
+      "shortName": "888bet",
+      "domain": "888bets.co.ao",
+      "rtp": "97.1%",
+      "volatility": "Baixa",
+      "activeWindow": "Proteção 1.50x consistente",
+      "accentHex": "#EA580C"
+    },
+    {
+      "id": "1xbet",
+      "name": "1xBet Angola",
+      "shortName": "1xBet",
+      "domain": "1xbet.co.ao",
+      "rtp": "97.3%",
+      "volatility": "Alta",
+      "activeWindow": "Multiplicadores acima de 5x",
+      "accentHex": "#1A56DB"
+    },
+    {
+      "id": "betano",
+      "name": "Betano Angola",
+      "shortName": "Betano",
+      "domain": "betano.ao",
+      "rtp": "97.1%",
+      "volatility": "Baixa",
+      "activeWindow": "Entrada rápida 1.80x",
+      "accentHex": "#E60000"
+    },
+    {
+      "id": "kwanzabet",
+      "name": "KwanzaBet Angola",
+      "shortName": "KwanzaBet",
+      "domain": "kwanzabet.co.ao",
+      "rtp": "96.9%",
+      "volatility": "Alta",
+      "activeWindow": "Oscilação rápida 3.0x+",
+      "accentHex": "#EAB308"
+    },
+    {
+      "id": "22bet",
+      "name": "22Bet Angola",
+      "shortName": "22Bet",
+      "domain": "22bet.co.ao",
+      "rtp": "97.0%",
+      "volatility": "Moderada",
+      "activeWindow": "Sequência equilibrada",
+      "accentHex": "#0F766E"
+    },
+    {
+      "id": "betway",
+      "name": "Betway Angola",
+      "shortName": "Betway",
+      "domain": "betway.co.ao",
+      "rtp": "97.0%",
+      "volatility": "Moderada",
+      "activeWindow": "Fluxo regular pós-azul",
+      "accentHex": "#00A826"
+    },
+    {
+      "id": "mobibet",
+      "name": "Mobibet Angola",
+      "shortName": "Mobibet",
+      "domain": "mobibet.co.ao",
+      "rtp": "96.7%",
+      "volatility": "Moderada",
+      "activeWindow": "Janela de recuperação ativa",
+      "accentHex": "#0284C7"
+    }
+  ],
+  "plans": [
+    {
+      "id": "monthly",
+      "name": "1 Mês",
+      "audience": "Acesso completo por 30 dias",
+      "priceKz": 4500,
+      "durationDays": 30,
+      "features": [
+        "Bot conectado por 30 dias contínuos",
+        "Análise IA sincronizada para todas as casas de Angola",
+        "Alertas automáticos de janela de entrada"
+      ]
+    },
+    {
+      "id": "quarterly",
+      "name": "3 Meses",
+      "audience": "Mais escolhido pelos membros",
+      "priceKz": 7500,
+      "durationDays": 90,
+      "features": [
+        "Bot conectado por 90 dias sem interrupções",
+        "Dicas de entrada com IA avançada e proteção dupla",
+        "Economia imediata face ao plano mensal"
+      ]
+    },
+    {
+      "id": "lifetime",
+      "name": "Vitalício",
+      "audience": "Acesso permanente sem renovações",
+      "priceKz": 18000,
+      "durationDays": null,
+      "features": [
+        "Acesso vitalício permanente ao Bot Operacional",
+        "Todas as atualizações futuras incluídas",
+        "Algoritmo de deteção de velas rosas e gestão em Kz"
+      ]
+    }
+  ]
+}

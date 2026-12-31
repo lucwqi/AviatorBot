@@ -1,0 +1,15 @@
+{
+  "token": "eyJzdWIiOiJ1c3JfOWVjN2VhOWEtZThjIiwicm9sZSI6InVzZXIiLCJleHAiOjE3OTkzMDg3MTM4ODV9.goQJKu1eYsyGRfKaLB_uAHgSzzHXFswYHqUpirObgCI",
+  "user": {
+    "id": "usr_9ec7ea9a-e8c",
+    "name": "Teste Spider",
+    "bookmakerAccountId": "ID849201",
+    "preferredBookmaker": "premier-bet",
+    "subscriptionStatus": "none",
+    "planId": null,
+    "subscriptionExpiresAt": null,
+    "blocked": false,
+    "createdAt": "2026-12-31T07:58:33.884Z",
+    "lastLoginAt": "2026-12-31T07:58:33.884Z"
+  }
+}

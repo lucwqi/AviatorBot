@@ -1,0 +1,37 @@
+{
+  "me": {
+    "user": {
+      "id": "usr_9ec7ea9a-e8c",
+      "name": "Teste Spider",
+      "bookmakerAccountId": "ID849201",
+      "preferredBookmaker": "premier-bet",
+      "subscriptionStatus": "none",
+      "planId": null,
+      "subscriptionExpiresAt": null,
+      "blocked": false,
+      "createdAt": "2026-12-31T07:58:33.884Z",
+      "lastLoginAt": "2026-12-31T07:58:33.884Z"
+    }
+  },
+  "book": {
+    "user": {
+      "id": "usr_9ec7ea9a-e8c",
+      "name": "Teste Spider",
+      "bookmakerAccountId": "ID849201",
+      "preferredBookmaker": "betano",
+      "subscriptionStatus": "none",
+      "planId": null,
+      "subscriptionExpiresAt": null,
+      "blocked": false,
+      "createdAt": "2026-12-31T07:58:33.884Z",
+      "lastLoginAt": "2026-12-31T07:58:33.884Z"
+    }
+  },
+  "act": {
+    "error": "Código de acesso inválido para o plano 1 Mês (4 500 Kz). Verifique o plano selecionado e tente novamente."
+  },
+  "pred": {
+    "error": "SUBSCRIPTION_REQUIRED",
+    "message": "Bot Desconectado. Insira o seu código de acesso para conectar o bot."
+  }
+}
