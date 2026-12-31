@@ -14,6 +14,8 @@ import * as A from 'react/jsx-runtime';
 import { motion as X, AnimatePresence as vl } from 'framer-motion';
 import {
   ArrowRight as re,
+  Check,
+  ChevronDown,
   Award as D,
   Ban as ie,
   BellOff as ae,
@@ -175,6 +177,93 @@ function BookmakerLogo({ id: e, size: t = `md` }) {
       });
 }
 
+/**
+ * Dropdown próprio (substitui o <select> nativo, cuja lista o navegador
+ * desenha fora do nosso controlo): botão + lista alinhados à largura
+ * do campo, fecha ao tocar fora ou carregar ESC, responsivo (100% ou
+ * largura fixa por breakpoint, conforme `wrapperClassName`).
+ */
+function CustomSelect({
+  value,
+  onChange,
+  options,
+  triggerClassName = ``,
+  wrapperClassName = `w-full`,
+  ariaLabel,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string; logoId?: string }[];
+  triggerClassName?: string;
+  wrapperClassName?: string;
+  ariaLabel?: string;
+}) {
+  let [open, setOpen] = (0, T.useState)(!1),
+    rootRef = (0, T.useRef)(null);
+  (0, T.useEffect)(() => {
+    if (!open) return;
+    let onDoc = (ev: PointerEvent) => {
+      if (rootRef.current && !(rootRef.current as HTMLElement).contains(ev.target as Node))
+        setOpen(!1);
+    };
+    let onKey = (ev: KeyboardEvent) => {
+      if (ev.key === `Escape`) setOpen(!1);
+    };
+    document.addEventListener(`pointerdown`, onDoc);
+    document.addEventListener(`keydown`, onKey);
+    return () => {
+      document.removeEventListener(`pointerdown`, onDoc);
+      document.removeEventListener(`keydown`, onKey);
+    };
+  }, [open]);
+  let current = options.find((o) => o.value === value) || options[0];
+  return (
+    <div ref={rootRef} className={`relative min-w-0 ${wrapperClassName}`}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={ariaLabel}
+        onClick={() => setOpen((v: boolean) => !v)}
+        className={`${triggerClassName} flex w-full min-w-0 items-center gap-3 text-left`}
+      >
+        {current?.logoId ? <BookmakerLogo id={current.logoId} size="sm" /> : null}
+        <span className="flex-1 min-w-0 truncate">{current?.label}</span>
+        <ChevronDown
+          className={`w-4 h-4 shrink-0 text-slate-400 transition-transform ${open ? `rotate-180` : ``}`}
+        />
+      </button>
+      {open ? (
+        <ul
+          role="listbox"
+          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-64 space-y-0.5 overflow-y-auto rounded-xl border border-white/15 bg-[#0B101B] p-1.5 shadow-2xl"
+        >
+          {options.map((o) => {
+            let active = o.value === value;
+            return (
+              <li key={o.value}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={active}
+                  onClick={() => {
+                    onChange(o.value);
+                    setOpen(!1);
+                  }}
+                  className={`flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${active ? `bg-rose-600/15 font-medium text-white` : `text-slate-300 hover:bg-white/5 hover:text-white`}`}
+                >
+                  {o.logoId ? <BookmakerLogo id={o.logoId} size="sm" /> : null}
+                  <span className="flex-1 min-w-0 truncate">{o.label}</span>
+                  {active ? <Check className="w-4 h-4 shrink-0 text-rose-400" /> : null}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
 function AuthLanding({
   bookmakers: e,
   onUserAuthenticated: t,
@@ -395,27 +484,16 @@ function AuthLanding({
                               className: `block text-xs font-medium text-slate-300 mb-1.5`,
                               children: `Casa de Apostas (Angola)`,
                             }),
-                            (0, A.jsxs)(`div`, {
-                              className: `flex items-center gap-3 bg-[#080B11] border border-white/15 rounded-lg px-3 py-2`,
-                              children: [
-                                y && (0, A.jsx)(BookmakerLogo, { id: y.id, size: `sm` }),
-                                (0, A.jsx)(`select`, {
-                                  value: d,
-                                  onChange: (e) => f(e.target.value),
-                                  className: `w-full bg-transparent text-sm text-white focus:outline-none`,
-                                  children: e.map((e) =>
-                                    (0, A.jsx)(
-                                      `option`,
-                                      {
-                                        value: e.id,
-                                        className: `bg-[#080B11]`,
-                                        children: e.name,
-                                      },
-                                      e.id,
-                                    ),
-                                  ),
-                                }),
-                              ],
+                            (0, A.jsx)(CustomSelect, {
+                              value: d,
+                              onChange: (v) => f(v),
+                              ariaLabel: `Casa de Apostas (Angola)`,
+                              triggerClassName: `bg-[#080B11] border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-500`,
+                              options: e.map((b) => ({
+                                value: b.id,
+                                label: b.name,
+                                logoId: b.id,
+                              })),
                             }),
                           ],
                         }),
@@ -944,22 +1022,19 @@ function CommunityHourlyFeed({ bookmakers: e, compact: t = !1, onOpenFullMembers
               !t &&
                 (0, A.jsxs)(A.Fragment, {
                   children: [
-                    (0, A.jsxs)(`select`, {
+                    (0, A.jsx)(CustomSelect, {
                       value: l,
-                      onChange: (e) => u(e.target.value),
-                      className: `bg-[#090C12] border border-white/15 rounded-lg px-3 py-2 sm:py-1.5 text-xs text-white focus:outline-none focus:border-rose-500`,
-                      children: [
-                        (0, A.jsx)(`option`, {
-                          value: `all`,
-                          children: `Todas as casas`,
-                        }),
-                        e.map((e) =>
-                          (0, A.jsx)(
-                            `option`,
-                            { value: e.id, children: e.name },
-                            e.id,
-                          ),
-                        ),
+                      onChange: (v) => u(v),
+                      ariaLabel: `Filtrar por casa de apostas`,
+                      wrapperClassName: `w-full sm:w-56`,
+                      triggerClassName: `bg-[#090C12] border border-white/15 rounded-lg px-3 py-2 sm:py-1.5 text-xs text-white focus:outline-none focus:border-rose-500`,
+                      options: [
+                        { value: `all`, label: `Todas as casas` },
+                        ...e.map((b) => ({
+                          value: b.id,
+                          label: b.name,
+                          logoId: b.id,
+                        })),
                       ],
                     }),
                     (0, A.jsx)(`div`, {
@@ -3325,22 +3400,19 @@ function MainPanel({
                         (0, A.jsxs)(`div`, {
                           className: `flex flex-wrap items-center gap-2.5 sm:gap-3`,
                           children: [
-                            (0, A.jsxs)(`select`, {
+                            (0, A.jsx)(CustomSelect, {
                               value: g,
-                              onChange: (e) => _(e.target.value),
-                              className: `bg-[#080B11] border border-white/15 rounded-lg px-3 py-2 sm:py-1.5 text-xs text-white focus:outline-none focus:border-rose-500`,
-                              children: [
-                                (0, A.jsx)(`option`, {
-                                  value: `all`,
-                                  children: `Todas as casas`,
-                                }),
-                                n.map((e) =>
-                                  (0, A.jsx)(
-                                    `option`,
-                                    { value: e.id, children: e.name },
-                                    e.id,
-                                  ),
-                                ),
+                              onChange: (v) => _(v),
+                              ariaLabel: `Filtrar histórico por casa de apostas`,
+                              wrapperClassName: `w-full sm:w-56`,
+                              triggerClassName: `bg-[#080B11] border border-white/15 rounded-lg px-3 py-2 sm:py-1.5 text-xs text-white focus:outline-none focus:border-rose-500`,
+                              options: [
+                                { value: `all`, label: `Todas as casas` },
+                                ...n.map((b) => ({
+                                  value: b.id,
+                                  label: b.name,
+                                  logoId: b.id,
+                                })),
                               ],
                             }),
                             (0, A.jsx)(`div`, {
